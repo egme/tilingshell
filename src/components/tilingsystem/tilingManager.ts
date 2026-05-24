@@ -584,6 +584,12 @@ export class TilingManager {
                 // not SUPER_MASK (which has a different bit position).
                 mask = Clutter.ModifierType.MOD4_MASK;
                 break;
+            case ActivationKey.RIGHT_BUTTON:
+                // Clutter's native backend maps clutter_button=3 (RMB) to
+                // BUTTON2_MASK (see mutter src/backends/native/meta-seat-impl.c
+                // maskmap). BUTTON3_MASK is the middle button — do not use it.
+                mask = Clutter.ModifierType.BUTTON2_MASK;
+                break;
         }
         return (modifier & mask) !== 0;
     }
